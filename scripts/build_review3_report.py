@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import argparse
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -13,9 +15,10 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Mm, Pt, RGBColor
 
 
-SOURCE = Path("/Users/syed/Downloads/Template of Document to be submitted on Review 3.docx")
-OUTPUT = Path("/Users/syed/Desktop/proj/webminingproj/Review_3_Project_Report_Filled.docx")
-DIAGRAM = Path("/private/tmp/review3_architecture.png")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SOURCE = PROJECT_ROOT / "templates" / "review3_template.docx"
+DEFAULT_OUTPUT = PROJECT_ROOT / "Review_3_Project_Report_Filled.docx"
+DEFAULT_DIAGRAM = Path(tempfile.gettempdir()) / "review3_architecture.png"
 
 NAVY = "17365D"
 BLUE = "1F4E79"
@@ -542,11 +545,40 @@ def create_architecture_diagram(path: Path) -> None:
     canvas.save(path, quality=95)
 
 
-def build_report() -> None:
-    doc = Document(SOURCE)
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build the Review 3 project report.")
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=DEFAULT_SOURCE,
+        help="Path to the Review 3 Word template.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help="Path where the filled report should be written.",
+    )
+    parser.add_argument(
+        "--diagram",
+        type=Path,
+        default=DEFAULT_DIAGRAM,
+        help="Temporary path for the generated architecture diagram.",
+    )
+    return parser.parse_args()
+
+
+def build_report(source: Path, output: Path, diagram: Path) -> None:
+    if not source.exists():
+        raise FileNotFoundError(
+            f"Template not found: {source}. Pass --source /path/to/template.docx."
+        )
+
+    doc = Document(source)
     remove_template_content(doc)
     configure_styles(doc)
-    create_architecture_diagram(DIAGRAM)
+    diagram.parent.mkdir(parents=True, exist_ok=True)
+    create_architecture_diagram(diagram)
 
     cover_section = doc.sections[0]
     intro_section = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -730,7 +762,7 @@ def build_report() -> None:
 
     add_heading(doc, "4. Work Done and Implementation", 1)
     add_heading(doc, "a. Methodology Adapted", 2)
-    doc.add_picture(str(DIAGRAM), width=Inches(6.2))
+    doc.add_picture(str(diagram), width=Inches(6.2))
     caption = doc.add_paragraph(style="Report Caption")
     caption.add_run("Figure 1. End-to-end architecture of the implemented research prototype.")
 
@@ -995,9 +1027,11 @@ def build_report() -> None:
     doc.core_properties.title = "Mental Health Risk Detection and Social Influence Analysis Platform - Review 3"
     doc.core_properties.subject = "Web Mining and Social Network Analysis project report"
     doc.core_properties.keywords = "mental health, stress detection, Reddit, web mining, social network analysis"
-    doc.save(OUTPUT)
-    print(OUTPUT)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(output)
+    print(output)
 
 
 if __name__ == "__main__":
-    build_report()
+    cli_args = parse_args()
+    build_report(cli_args.source, cli_args.output, cli_args.diagram)
