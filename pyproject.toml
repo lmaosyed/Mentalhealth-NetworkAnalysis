@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mental-health-risk-mining"
+version = "0.1.0"
+description = "Offline prototype for mental health risk detection using web content mining and social network analysis."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+app = [
+  "fastapi>=0.110",
+  "pandas>=2.2",
+  "uvicorn[standard]>=0.29",
+  "streamlit>=1.35",
+]
+ml = [
+  "networkx>=3.2",
+  "pandas>=2.2",
+  "scikit-learn>=1.4",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+post_id,author,parent_author,subreddit,created_utc,text,label
+p001,alice,,depression,2026-01-04T09:00:00Z,"I feel empty and hopeless most mornings. I stopped answering friends because I do not want to explain anything.",high
+p002,bob,alice,depression,2026-01-04T09:08:00Z,"I hear you. When I felt isolated, small routines and checking in with one person helped a little.",low
+p003,carla,alice,depression,2026-01-04T09:15:00Z,"The numb feeling is real. I am exhausted too and everything feels heavy this week.",moderate
+p004,dev,carla,anxiety,2026-01-04T10:00:00Z,"My panic comes in waves and I keep worrying that work will fall apart.",moderate
+p005,erin,dev,anxiety,2026-01-04T10:10:00Z,"Breathing exercises helped me during panic attacks, but the fear still returns at night.",moderate
+p006,farah,,burnout,2026-01-04T11:20:00Z,"Burnout has made me drained and disconnected. I cannot focus and I feel invisible.",moderate
+p007,gabe,farah,burnout,2026-01-04T11:45:00Z,"Same here. I am overwhelmed and tired, but taking leave for two days helped.",moderate
+p008,hana,farah,burnout,2026-01-04T11:50:00Z,"You are not invisible. I hope you can get support from someone near you.",low
+p009,ivan,,loneliness,2026-01-04T12:30:00Z,"Nobody messages me anymore. I feel alone even when I am around people.",high
+p010,jules,ivan,loneliness,2026-01-04T12:40:00Z,"I relate to the loneliness. Online groups help, but sometimes I still feel isolated.",moderate
+p011,alice,ivan,loneliness,2026-01-04T12:55:00Z,"I feel the same lonely spiral. It gets worse when I avoid everyone.",high
+p012,kai,jules,depression,2026-01-04T13:20:00Z,"Therapy helped me name the anxiety and sadness without judging myself.",low
+p013,liam,alice,depression,2026-01-04T14:00:00Z,"When hopeless thoughts show up, please reach out to a crisis line or someone trusted.",low
+p014,maya,dev,anxiety,2026-01-04T14:20:00Z,"I keep dreading tomorrow and my chest feels tight before every meeting.",moderate
