@@ -416,4 +416,3 @@ The workflow demonstrates:
 
 An anonymized ID cannot be converted into Gmail. Email is permitted only when a
 person separately and directly supplied that address and consented to contact.
-

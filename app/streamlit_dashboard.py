@@ -1060,8 +1060,8 @@ def render_user_explorer(data: dict[str, Any]) -> None:
         st.altair_chart(chart_style(profile_chart, 250), width="stretch", theme=None)
         st.markdown(
             f"""
-            **Primary community:** {str(row["primary_community"]).title()}  
-            **Dominant emotion:** {str(row.get("dominant_emotion", "neutral")).title()}  
+            **Primary community:** {str(row["primary_community"]).title()}
+            **Dominant emotion:** {str(row.get("dominant_emotion", "neutral")).title()}
             **Language indicators:** {", ".join(indicators) if indicators else "No dominant lexical category"}
             """
         )

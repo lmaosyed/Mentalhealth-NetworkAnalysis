@@ -15,6 +15,8 @@ app = [
   "pandas>=2.2",
   "uvicorn[standard]>=0.29",
   "streamlit>=1.35",
+  "scikit-learn>=1.4",
+  "networkx>=3.2",
 ]
 ml = [
   "networkx>=3.2",

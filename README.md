@@ -4,6 +4,20 @@ This repository implements the proposal described in `webminrev2ppt.pptx`: an
 offline, reproducible research prototype that combines validated stress detection,
 explainability, user/community analytics, and social network analysis.
 
+## Fresh-clone demo
+
+Python 3.12 is recommended. This small synthetic example runs without external datasets or API keys:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[app,ml,dev]"
+python -m mental_health_mining.pipeline --input data/sample_reddit_posts.csv --output outputs/demo
+python -m pytest -q
+```
+
+Inspect `outputs/demo/run_summary.json` and the generated tables. The full research dashboard below requires separately prepared research artifacts and authorized datasets; those are not bundled. Previously reported benchmark numbers describe earlier experiments and are not claims about the synthetic demo. See [verification notes](docs/VERIFICATION.md).
+
 ## Research Novelty
 
 The project does not stop at assigning a text label. It explains:
